@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+
+    tools {
+        jdk 'jdk17'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/shazcoding/Shameel-repo.git'
+            }
+        }
+
+        stage('Build & Run Tests') {
+            steps {
+                sh 'mvn clean test'
+            }
+        }
+    }
+}
